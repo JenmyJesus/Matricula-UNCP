@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Matrícula UNCP | Portal del Estudiante</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Sharp" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container header-content">
+            <div class="brand">
+                <div class="logo-placeholder">
+                    <span class="material-icons-sharp">school</span>
+                </div>
+                <div class="brand-text">
+                    <h1>UNCP</h1>
+                    <span>Matrícula en Línea</span>
+                </div>
+            </div>
+            
+            <div class="user-profile">
+                <div class="user-info">
+                    <span class="user-name">Juan Pérez</span>
+                    <span class="user-code">Cód: 2021200451</span>
+                </div>
+                <div class="avatar">JP</div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="stepper-container">
+            <div class="step active" id="step-indicator-1">
+                <div class="step-circle">1</div>
+                <span class="step-label">Resumen</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step" id="step-indicator-2">
+                <div class="step-circle">2</div>
+                <span class="step-label">Cursos</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step" id="step-indicator-3">
+                <div class="step-circle">3</div>
+                <span class="step-label">Confirmar</span>
+            </div>
+        </section>
+
+        <form id="matricula-form" onsubmit="event.preventDefault()">
+            
+            <article class="view active" id="view-1">
+                <div class="section-header">
+                    <h2>Resumen Académico</h2>
+                    <p class="subtitle">Verifica tu estado antes de matricularte.</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="icon-box warning">
+                            <span class="material-icons-sharp">bolt</span>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Créditos Disp.</h3>
+                            <p class="value">22.0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="icon-box info">
+                            <span class="material-icons-sharp">analytics</span>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Promedio Pond.</h3>
+                            <p class="value">15.4</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="icon-box success">
+                            <span class="material-icons-sharp">verified</span>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Estado</h3>
+                            <p class="value text-success">Habilitado</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="alert-box info-alert">
+                    <span class="material-icons-sharp">info</span>
+                    <p>Recuerda que tu matrícula regular finaliza el <strong>25 de Marzo</strong>. Evita recargos.</p>
+                </div>
+            </article>
+
+            <article class="view hidden" id="view-2">
+                <div class="section-header">
+                    <h2>Selección de Asignaturas</h2>
+                    <p class="subtitle">Selecciona los cursos para el semestre 2024-I.</p>
+                </div>
+
+                <div class="controls-bar">
+                    <div class="search-box">
+                        <span class="material-icons-sharp">search</span>
+                        <input type="text" placeholder="Buscar curso...">
+                    </div>
+                    <div class="credits-counter">
+                        <span>Acumulado:</span>
+                        <strong id="counter-display">0 / 22</strong>
+                    </div>
+                </div>
+
+                <div class="course-list" id="course-list-container">
+                    <label class="course-card">
+                        <input type="checkbox" name="curso" value="ISO101" data-creditos="4">
+                        <div class="card-content">
+                            <div class="course-header">
+                                <span class="badge badge-cycle">Ciclo VII</span>
+                                <span class="course-code">ISO101</span>
+                            </div>
+                            <h3 class="course-title">Ingeniería de Software I</h3>
+                            <div class="course-details">
+                                <span><i class="material-icons-sharp">schedule</i> 4 Horas</span>
+                                <span><i class="material-icons-sharp">star</i> 4.0 Créditos</span>
+                                <span><i class="material-icons-sharp">person</i> Dr. Otiniano</span>
+                            </div>
+                        </div>
+                        <div class="selection-indicator"></div>
+                    </label>
+
+                    <label class="course-card">
+                        <input type="checkbox" name="curso" value="RED202" data-creditos="3">
+                        <div class="card-content">
+                            <div class="course-header">
+                                <span class="badge badge-cycle">Ciclo VII</span>
+                                <span class="course-code">RED202</span>
+                            </div>
+                            <h3 class="course-title">Redes y Comunicaciones II</h3>
+                            <div class="course-details">
+                                <span><i class="material-icons-sharp">schedule</i> 3 Horas</span>
+                                <span><i class="material-icons-sharp">star</i> 3.0 Créditos</span>
+                                <span><i class="material-icons-sharp">person</i> Ing. Poma</span>
+                            </div>
+                        </div>
+                        <div class="selection-indicator"></div>
+                    </label>
+                    
+                     <label class="course-card">
+                        <input type="checkbox" name="curso" value="TES300" data-creditos="5">
+                        <div class="card-content">
+                            <div class="course-header">
+                                <span class="badge badge-cycle">Ciclo IX</span>
+                                <span class="course-code">TES300</span>
+                            </div>
+                            <h3 class="course-title">Taller de Tesis I</h3>
+                            <div class="course-details">
+                                <span><i class="material-icons-sharp">schedule</i> 5 Horas</span>
+                                <span><i class="material-icons-sharp">star</i> 5.0 Créditos</span>
+                                <span><i class="material-icons-sharp">person</i> Dra. Rivas</span>
+                            </div>
+                        </div>
+                        <div class="selection-indicator"></div>
+                    </label>
+                </div>
+            </article>
+
+            <article class="view hidden" id="view-3">
+                <div class="section-header">
+                    <h2>Confirmar Matrícula</h2>
+                    <p class="subtitle">Revisa tu horario y confirma la operación.</p>
+                </div>
+
+                <div class="summary-box">
+                    <h3>Resumen de Selección</h3>
+                    <ul class="selected-list" id="summary-list">
+                        <li class="empty-state">No has seleccionado cursos aún.</li>
+                    </ul>
+                    <div class="total-row">
+                        <span>Total Créditos:</span>
+                        <span id="final-credits">0</span>
+                    </div>
+                </div>
+
+                <div class="terms-box">
+                    <label>
+                        <input type="checkbox" id="terms-check">
+                        Declaro bajo juramento que los datos son correctos y acepto el reglamento académico de la UNCP.
+                    </label>
+                </div>
+            </article>
+
+        </form>
+
+        <footer class="actions-footer">
+            <button type="button" id="btn-prev" class="btn btn-secondary hidden" disabled>Atrás</button>
+            <button type="button" id="btn-next" class="btn btn-primary">Continuar</button>
+            <button type="button" id="btn-submit" class="btn btn-success hidden">Confirmar Matrícula</button>
+        </footer>
+
+    </main>
+    
+    <div class="modal-overlay hidden" id="success-modal">
+        <div class="modal-content">
+            <div class="modal-icon">
+                <span class="material-icons-sharp">check_circle</span>
+            </div>
+            <h2>¡Matrícula Exitosa!</h2>
+            <p>Tu ficha de matrícula 2024-I ha sido generada correctamente.</p>
+            <button class="btn btn-primary" onclick="location.reload()">Descargar Ficha PDF</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
